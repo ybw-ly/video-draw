@@ -1,0 +1,34 @@
+{
+  "job_id": "20261219-065947-a04a",
+  "job_dir": "<WORKSPACE>\\agentworkplace3\\video-draw\\output\\test-ref2va_20261219-065947-a04a",
+  "created": "2026-12-19 06:59:52",
+  "ref_original": "<WORKSPACE>\\ml\\ComfyUI\\output\\video\\MiniMax_H3_i2v_768_00001_.mp4",
+  "ref_prepared": "<WORKSPACE>\\ml\\ComfyUI\\input\\draw_ref\\20261219-065947-a04a_ref.mp4",
+  "ref_seconds": 5.17,
+  "prompt": "保持 <Video 1> 的镜头运动和构图，把主体换成一位穿黑色礼服的红发女性在霓虹雨夜街道行走，电影感实拍，浅景深，细节清晰。",
+  "params": {
+    "width": 1344,
+    "height": 768,
+    "length": 124,
+    "seconds": 5.17,
+    "steps": 8,
+    "use_lora": true,
+    "lora_strength": 1.0,
+    "ref_image_size": "match",
+    "fps": 24,
+    "cards": 1
+  },
+  "cards": [
+    {
+      "index": 1,
+      "seed": 259681198,
+      "prompt_id": "0cc84359-e5dc-45b2-b48c-cd67ae5e45bb",
+      "status": "done",
+      "error": "产物不存在: <WORKSPACE>\\ml\\ComfyUI\\output\\draw_ref\\20261219-065947-a04a_ref.mp4",
+      "file": "card_01_seed_259681198.mp4",
+      "path": "<WORKSPACE>\\agentworkplace3\\video-draw\\output\\test-ref2va_20261219-065947-a04a\\card_01_seed_259681198.mp4",
+      "size": 3004602
+    }
+  ],
+  "elapsed": 502.0
+}

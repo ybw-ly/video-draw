@@ -1,0 +1,75 @@
+{
+ "base": {
+  "status": "success",
+  "elapsed": 502.0,
+  "file": "<WORKSPACE>\\agentworkplace3\\video-draw\\bench\\base.mp4",
+  "params": {}
+ },
+ "s4": {
+  "status": "success",
+  "elapsed": 199.9,
+  "file": "<WORKSPACE>\\agentworkplace3\\video-draw\\bench\\s4.mp4",
+  "params": {
+   "steps": 4
+  },
+  "prompt_id": "a8c27e9e-7750-4908-9d41-f807c4119188"
+ },
+ "s12": {
+  "status": "success",
+  "elapsed": 477.3,
+  "file": null,
+  "params": {
+   "steps": 12
+  },
+  "prompt_id": "ced9127f-dacb-408a-b8a9-c0f8f5edbeeb"
+ },
+ "lora08": {
+  "status": "success",
+  "elapsed": 452.2,
+  "file": null,
+  "params": {
+   "steps": 8,
+   "lora_strength": 0.8
+  },
+  "prompt_id": "468770a2-6e29-423c-8cfc-cd7df9cd5934"
+ },
+ "shift8": {
+  "status": "success",
+  "elapsed": 320.3,
+  "file": "<WORKSPACE>\\agentworkplace3\\video-draw\\bench\\shift8.mp4",
+  "params": {
+   "steps": 8,
+   "shift_video": 8.0
+  },
+  "prompt_id": "f105da82-3088-4050-b9ea-acb126016d34"
+ },
+ "easy": {
+  "status": "success",
+  "elapsed": 333.7,
+  "file": null,
+  "params": {
+   "steps": 8,
+   "easycache": true
+  },
+  "prompt_id": "9c86c238-5955-46a3-853a-8c3db5c0731d"
+ },
+ "dmad": {
+  "status": "success",
+  "elapsed": 425.6,
+  "file": "<WORKSPACE>\\agentworkplace3\\video-draw\\bench\\dmad.mp4",
+  "params": {
+   "steps": 8,
+   "lora": "dmad_minimax_h3_4step_full_critic_comfyui.safetensors"
+  },
+  "prompt_id": "0fd30e2d-29b9-441b-90df-a7e9549757a5"
+ },
+ "max": {
+  "status": "success",
+  "elapsed": 322.0,
+  "file": "<WORKSPACE>\\agentworkplace3\\video-draw\\bench\\max.mp4",
+  "params": {
+   "steps": 8,
+   "ref_image_size": "max"
+  }
+ }
+}

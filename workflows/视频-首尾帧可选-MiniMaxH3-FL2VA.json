@@ -1,0 +1,961 @@
+{
+ "id": "bd0804ea-6ecc-4d25-8480-89b2e097676f",
+ "revision": 0,
+ "last_node_id": 30,
+ "last_link_id": 20,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    -860,
+    -40
+   ],
+   "size": [
+    360,
+    82
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "minimax_h3_fl2va_pruned_w6a8.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    -860,
+    90
+   ],
+   "size": [
+    360,
+    106
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    -860,
+    240
+   ],
+   "size": [
+    360,
+    58
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      5,
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_int8_convrot.safetensors"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    -860,
+    330
+   ],
+   "size": [
+    360,
+    58
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "VAELoader"
+   },
+   "title": "Audio VAE",
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -860,
+    430
+   ],
+   "size": [
+    420,
+    82
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "title": "FL2V Turbo LoRA (4step 768p)",
+   "widgets_values": [
+    "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "type": "MiniMaxH3ImageToVideo",
+   "pos": [
+    -60,
+    -120
+   ],
+   "size": [
+    500,
+    420
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 5
+    },
+    {
+     "name": "first_frame",
+     "type": "IMAGE",
+     "link": 6,
+     "shape": 7,
+     "label": "first_frame"
+    },
+    {
+     "name": "last_frame",
+     "type": "IMAGE",
+     "link": 7,
+     "shape": 7,
+     "label": "last_frame"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "MiniMaxH3ImageToVideo"
+   },
+   "title": "条件（Prompt + 首帧/尾帧）",
+   "widgets_values": [
+    "描述目标视频：主体、动作、镜头运动、场景、光线、风格、声音。\n用首帧时第一行加：For the target video, at 0.00 seconds into the target video, <Picture 1> is fully referenced.",
+    1344,
+    768,
+    124
+   ]
+  },
+  {
+   "id": 20,
+   "type": "LoadImage",
+   "pos": [
+    -1300,
+    620
+   ],
+   "size": [
+    340,
+    314
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "可选·首帧 — 静音中",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ]
+  },
+  {
+   "id": 21,
+   "type": "LoadImage",
+   "pos": [
+    -1300,
+    960
+   ],
+   "size": [
+    340,
+    314
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "LoadImage"
+   },
+   "title": "可选·尾帧 — 静音中",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "BasicGuider",
+   "pos": [
+    520,
+    40
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "BasicGuider"
+   }
+  },
+  {
+   "id": 10,
+   "type": "BasicScheduler",
+   "pos": [
+    520,
+    130
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "BasicScheduler"
+   },
+   "title": "Scheduler（LoRA 4step，实测跑 8 步更清晰）",
+   "widgets_values": [
+    "simple",
+    8,
+    1
+   ]
+  },
+  {
+   "id": 11,
+   "type": "KSamplerSelect",
+   "pos": [
+    520,
+    270
+   ],
+   "size": [
+    300,
+    58
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "res_multistep"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "RandomNoise",
+   "pos": [
+    520,
+    360
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "RandomNoise"
+   },
+   "title": "种子（抽卡用 randomize）",
+   "widgets_values": [
+    123456789,
+    "randomize"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    860,
+    120
+   ],
+   "size": [
+    260,
+    150
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 12
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 13
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 14
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 15
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      16,
+      17
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "SamplerCustomAdvanced"
+   }
+  },
+  {
+   "id": 14,
+   "type": "VAEDecode",
+   "pos": [
+    1160,
+    40
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 15,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    1160,
+    130
+   ],
+   "size": [
+    220,
+    46
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 17
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "VAEDecodeAudio"
+   }
+  },
+  {
+   "id": 16,
+   "type": "CreateVideo",
+   "pos": [
+    1160,
+    220
+   ],
+   "size": [
+    260,
+    106
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 19,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24,
+    8
+   ]
+  },
+  {
+   "id": 17,
+   "type": "SaveVideo",
+   "pos": [
+    1460,
+    220
+   ],
+   "size": [
+    520,
+    300
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 20
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/i2v/h3_i2v",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 30,
+   "type": "MarkdownNote",
+   "pos": [
+    -1760,
+    -160
+   ],
+   "size": [
+    440,
+    720
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.0",
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## 首尾帧可选 · MiniMax H3 FL2VA\n\n**默认只跑文本**（首帧/尾帧都静音，等于 T2VA）；Ctrl+M 取消静音 20/21 即图生视频。\n\n### 三种用法\n- 文生视频：保持静音直接 Queue\n- 首帧生视频：只开节点 20（first_frame），prompt 第一行加\n  `For the target video, at 0.00 seconds into the target video, <Picture 1> is fully referenced.`\n- 首尾帧生视频：20 + 21 都开；prompt 写清「怎么从现在变到那里」，并写死不变项\n  （相机位置/构图/背景/光线/服装）\n- 只想首帧续接上一段：用 ffmpeg 取上一段末帧 → 存 input → 当首帧喂进来（← 续接套路）\n\n### 参数\n- 尺寸：1344×768(横) / 768×1344(竖) / 1024×1024；输入图宽高比尽量与输出一致\n- 时长：length 124≈5s，243≈10s，362=15s 上限\n- 步数：8；LoRA 4step（fl2v 版 768p）\n- 续接多段时每段首帧用上段真实末帧，段间一致性最好\n\n### 注意\n- 16GB 显存顶满，别和其他 GPU 任务并行"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   5,
+   0,
+   9,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   5,
+   0,
+   10,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   2,
+   0,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   3,
+   0,
+   8,
+   1,
+   "VAE"
+  ],
+  [
+   6,
+   20,
+   0,
+   8,
+   2,
+   "IMAGE"
+  ],
+  [
+   7,
+   21,
+   0,
+   8,
+   3,
+   "IMAGE"
+  ],
+  [
+   8,
+   3,
+   0,
+   14,
+   1,
+   "VAE"
+  ],
+  [
+   9,
+   4,
+   0,
+   15,
+   1,
+   "VAE"
+  ],
+  [
+   10,
+   8,
+   0,
+   9,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   8,
+   1,
+   13,
+   4,
+   "LATENT"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   0,
+   "NOISE"
+  ],
+  [
+   13,
+   9,
+   0,
+   13,
+   1,
+   "GUIDER"
+  ],
+  [
+   14,
+   11,
+   0,
+   13,
+   2,
+   "SAMPLER"
+  ],
+  [
+   15,
+   10,
+   0,
+   13,
+   3,
+   "SIGMAS"
+  ],
+  [
+   16,
+   13,
+   0,
+   14,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   13,
+   0,
+   15,
+   0,
+   "LATENT"
+  ],
+  [
+   18,
+   14,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   15,
+   0,
+   16,
+   1,
+   "AUDIO"
+  ],
+  [
+   20,
+   16,
+   0,
+   17,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "模型",
+   "bounding": [
+    -900,
+    -100,
+    460,
+    640
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "可选图片输入（默认静音，Ctrl+M 开启）",
+   "bounding": [
+    -1340,
+    560,
+    800,
+    780
+   ],
+   "color": "#8A8F98",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "条件",
+   "bounding": [
+    -100,
+    -160,
+    580,
+    520
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "采样 / 输出",
+   "bounding": [
+    480,
+    -40,
+    1560,
+    580
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "说明",
+   "bounding": [
+    -1800,
+    -180,
+    520,
+    800
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    0,
+    0
+   ]
+  },
+  "frontendVersion": "1.61.21"
+ },
+ "version": 0.4
+}

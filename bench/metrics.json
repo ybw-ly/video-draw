@@ -1,0 +1,98 @@
+[
+ {
+  "tag": "base",
+  "label": "基线 8步 LoRA1.0 match",
+  "file": "base.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 403.7,
+  "temp": 22.43,
+  "audio": -17.1,
+  "elapsed": 502.0,
+  "mb": 2.87
+ },
+ {
+  "tag": "s4",
+  "label": "4步",
+  "file": "s4.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 522.6,
+  "temp": 24.25,
+  "audio": -17.6,
+  "elapsed": 199.9,
+  "mb": 3.65
+ },
+ {
+  "tag": "s12",
+  "label": "12步",
+  "file": "s12.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 497.8,
+  "temp": 24.91,
+  "audio": -17.8,
+  "elapsed": 477.3,
+  "mb": 2.97
+ },
+ {
+  "tag": "lora08",
+  "label": "8步 LoRA0.8",
+  "file": "lora08.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 346.5,
+  "temp": 17.09,
+  "audio": -16.7,
+  "elapsed": 452.2,
+  "mb": 2.57
+ },
+ {
+  "tag": "shift8",
+  "label": "8步 shift8",
+  "file": "shift8.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 418.4,
+  "temp": 21.08,
+  "audio": -16.9,
+  "elapsed": 320.3,
+  "mb": 2.8
+ },
+ {
+  "tag": "easy",
+  "label": "8步 EasyCache",
+  "file": "easy.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 403.7,
+  "temp": 22.43,
+  "audio": -17.1,
+  "elapsed": 333.7,
+  "mb": 2.87
+ },
+ {
+  "tag": "dmad",
+  "label": "8步 dmad LoRA",
+  "file": "dmad.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 787.4,
+  "temp": 20.16,
+  "audio": -14.0,
+  "elapsed": 425.6,
+  "mb": 2.5
+ },
+ {
+  "tag": "max",
+  "label": "8步 ref_size=max",
+  "file": "max.mp4",
+  "res": "1344x768",
+  "dur": 5.17,
+  "sharp": 403.7,
+  "temp": 22.43,
+  "audio": -17.1,
+  "elapsed": 322.0,
+  "mb": 2.87
+ }
+]

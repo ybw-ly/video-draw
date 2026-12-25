@@ -1,0 +1,40 @@
+{
+  "job_id": "20261221-214558-6fcb",
+  "job_dir": "<WORKSPACE>\\agentworkplace3\\video-draw\\output\\base-fl8-first_20261221-214558-6fcb",
+  "created": "2026-12-21 21:45:58",
+  "ref_original": "",
+  "ref_prepared": "",
+  "ref_seconds": 0.0,
+  "ref_images": [],
+  "ref_audios": [],
+  "ref_video_audio": false,
+  "first_frame": "<WORKSPACE>\\ml\\ComfyUI\\input\\draw_ref\\20261221-190647-3b5741_img1.png",
+  "last_frame": "",
+  "mode": "fl2va",
+  "prompt": "integrated_multimodal_description: [Shot 1] A cinematic medium shot of a young woman with silver hair and a blue-and-gold outfit standing in a dim neon-lit street, gently turning toward the camera with a soft smile. Soft rim light, shallow depth of field, 2D anime illustration style, stable camera, detailed eyes and fabric.\n\noverall_soundscape: Quiet rainy street ambience with soft neon buzz.\n\nnon_diegetic_music: Gentle ambient synth pad.",
+  "params": {
+    "width": 1344,
+    "height": 768,
+    "length": 124,
+    "seconds": 5.17,
+    "steps": 8,
+    "use_lora": true,
+    "lora_strength": 1.0,
+    "ref_image_size": "match",
+    "fps": 24,
+    "cards": 1,
+    "mode": "fl2va"
+  },
+  "cards": [
+    {
+      "index": 1,
+      "seed": 424242,
+      "prompt_id": "cb80604f-6b4e-4125-87ea-537294995728",
+      "status": "done",
+      "file": "card_01_seed_424242.mp4",
+      "path": "<WORKSPACE>\\agentworkplace3\\video-draw\\output\\base-fl8-first_20261221-214558-6fcb\\card_01_seed_424242.mp4",
+      "size": 3024141
+    }
+  ],
+  "elapsed": 176.7
+}

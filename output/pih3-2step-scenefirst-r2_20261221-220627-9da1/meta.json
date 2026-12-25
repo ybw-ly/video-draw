@@ -1,0 +1,26 @@
+{
+  "name": "pih3-2step-scenefirst-r2",
+  "job_id": "20261221-220627-9da1",
+  "created": "2026-12-21 22:06:27",
+  "mode": "pih3-dwd-fl2va",
+  "params": {
+    "steps": 2,
+    "width": 1344,
+    "height": 768,
+    "length": 124,
+    "seed": 424243,
+    "selection": "spark-attn",
+    "keep_percent": 20.0,
+    "tau": 1.0,
+    "sink": "exact_kv_and_rows",
+    "dense_blocks": "0, 1",
+    "base_model": "minimax_h3_fl2va_pruned_w6a8.safetensors",
+    "adapter": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+    "first_frame": "<WORKSPACE>\\ml\\ComfyUI\\input\\draw_ref\\opt_scene_first.png",
+    "prompt": "integrated_multimodal_description: [Shot 1] A cinematic medium shot of a young woman with silver hair and a blue-and-gold outfit standing in a dim neon-lit street, gently turning toward the camera with a soft smile. Soft rim light, shallow depth of field, 2D anime illustration style, stable camera, detailed eyes and fabric.\n\noverall_soundscape: Quiet rainy street ambience with soft neon buzz.\n\nnon_diegetic_music: Gentle ambient synth pad."
+  },
+  "prompt_id": "8ab64eb2-70ca-4e4a-b556-15eef63ceabf",
+  "elapsed": 54.2,
+  "file": "<WORKSPACE>\\agentworkplace3\\video-draw\\output\\pih3-2step-scenefirst-r2_20261221-220627-9da1\\card_01_seed_424243.mp4",
+  "size": 2489781
+}
